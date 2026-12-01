@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="placeholder-title placeholder-description">
+  <title id="placeholder-title">Изображение оборудования не опубликовано</title>
+  <desc id="placeholder-description">Нейтральный заполнитель. Не изображает конкретную модель оборудования.</desc>
+  <rect width="640" height="420" rx="20" fill="#f3f4f6"/>
+  <rect x="252" y="110" width="136" height="112" rx="12" fill="none" stroke="#6b7280" stroke-width="5"/>
+  <circle cx="290" cy="146" r="12" fill="none" stroke="#6b7280" stroke-width="5"/>
+  <path d="m267 204 37-37 27 26 22-22 21 21" fill="none" stroke="#6b7280" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#374151">Изображение не опубликовано</text>
+  <text x="320" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#4b5563">Характеристики — в карточке оборудования</text>
+</svg>

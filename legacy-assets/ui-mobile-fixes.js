@@ -1,0 +1,5 @@
+(()=>{'use strict';
+const items=[['/','Главная'],['/modeli/','Каталог моделей'],['/kotelnaya/','Котельная'],['/nasosy/','Насосы'],['/kalkulyatory/','Калькуляторы']];
+function mount(){if(document.getElementById('kotly-mobile-navigation'))return;const head=document.querySelector('body > header, header');if(!head)return;const bar=document.createElement('nav');bar.id='kotly-mobile-navigation';bar.setAttribute('aria-label','Мобильная навигация по разделам');const inner=document.createElement('div');inner.className='ui-nav-inner';const path=location.pathname.replace(/\/+$/,'')||'/';for(const [url,label] of items){const a=document.createElement('a');a.href=url;a.textContent=label;if((url.replace(/\/+$/,'')||'/')===path)a.setAttribute('aria-current','page');inner.append(a)}bar.append(inner);head.insertAdjacentElement('afterend',bar)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();let n=0;const timer=setInterval(()=>{mount();if(++n>=24)clearInterval(timer)},500);
+})();

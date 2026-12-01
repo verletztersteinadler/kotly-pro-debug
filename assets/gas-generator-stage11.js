@@ -1,0 +1,9 @@
+// Stage 11. Electrical and recovered-heat ratings are not interchangeable.
+const fields=[["manufacturerArticle","Артикул производителя",""],["gpOfficialModel","Обозначение производителя",""],["gpConfig","Конфигурация",""],["gpRecordLevel","Уровень детализации",""],["gpFuel","Вид газа / топлива",""],["gpRating","Режим / рейтинг",""],["gpEfficiencyElPct","Электрический КПД","%"],["gpEfficiencyTotalPct","Общий КПД","%"],["gpFrequencyHz","Частота","Гц"],["gpVoltage","Напряжение",""],["gpRpm","Частота вращения","об/мин"],["gpEngine","Двигатель",""],["gpGasFlowNm3H","Расход газа по каталогу","нм³/ч"],["weightKg","Масса по каталогу","кг"],["gpNote","Примечание",""]];
+const n=v=>typeof v==='number'?v.toLocaleString('ru-RU',{maximumFractionDigits:3}):String(v);
+const ran=(lo,hi)=>lo==null&&hi==null?'':lo==null?'до '+n(hi):hi==null?'от '+n(lo):lo===hi?n(lo):n(lo)+'–'+n(hi);
+export const gpSummary="Подбор по электрической и тепловой нагрузкам, составу и давлению газа, частоте, напряжению, режиму работы и условиям площадки. Совпадение мощности не подтверждает взаимозаменяемость.";
+export const gpPower=r=>{const p=ran(r.powerMinKw,r.powerMaxKw);return p?p+' кВт эл.':'Электрическая мощность уточняется';};
+export function gpHeat(r){const p=r.gpHeatKw!=null?n(r.gpHeatKw):ran(r.gpHeatMinKw,r.gpHeatMaxKw);return p?p+' кВт тепл.':'';}
+export function gpFacts(r){const a=[['Электрическая мощность'+(r.powerRangeKind==='upper_bound_only'?' (верхняя граница)':''),gpPower(r)]];const q=gpHeat(r);if(q)a.push([r.gpHeatKind||'Тепловая мощность',q]);for(const[k,l,u]of fields)if(r[k]!=null&&r[k]!=='')a.push([l,n(r[k])+(u?' '+u:'')]);a.push(['Подбор',gpSummary]);return a;}
+export function gpMetrics(r){return [gpPower(r),gpHeat(r)?(r.gpHeatKind?.startsWith('Максимальная')?'Макс. ':'')+gpHeat(r):null,r.gpFuel,r.gpFrequencyHz!=null?n(r.gpFrequencyHz)+' Гц':null,r.gpEfficiencyElPct!=null?'КПД эл. '+n(r.gpEfficiencyElPct)+'%':null].filter(Boolean);}

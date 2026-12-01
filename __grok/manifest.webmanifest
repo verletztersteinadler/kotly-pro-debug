@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Котлы.pro — каталог котельного оборудования",
+  "short_name": "Котлы.pro",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#161616",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

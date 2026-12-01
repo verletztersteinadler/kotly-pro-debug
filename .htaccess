@@ -1,0 +1,318 @@
+# KOTLY.PRO stage 07, 2026-12-01. Apache 2.4 / REG.RU.
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Keep server-side mail internals private. API is not redirected.
+RewriteRule ^api/v1/_server/ - [F,L]
+RewriteRule ^api/v1/leads/?$ api/v1/leads.php [END]
+# Preserve explicitly removed paths and their status.
+RewriteRule ^oborudovanie(?:/.*)?$ - [G,L]
+RewriteRule ^sitemap-oborudovanie\.xml$ - [G,L]
+# No blanket user-agent denial or cookie/JavaScript 503 gate on public pages.
+# Existing manufacturer aliases; unknown slugs continue to a real 404.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(2g\-energy|aalborg\-energie\-technik\-aet|aatanks|ab\-co\-tt\-boilers|ab\-ecomax|absolutaire|ac\-boilers\-ansaldo\-boilers|acs|acv|adin|adl|aerco|aic|aikon|ait\-stein|aj\-power|akkaya|akmz|aksa\-power\-generation|akvafor|akvario\-aquario|akz22|al\-kotel|alanga\-boiler\-system|alarko|alba\-steam\-generator|alfa\-laval|alfa\-laval\-aalborg|alimar|alltherm|allweiler|alphatherm|altaymash\-altayskiy\-mashinostroitel|altayskiy\-kotelnyy\-zavod\-energoservis|ambitermo|american\-wheatley|amtrol|andritz|ao\-lgm|ao\-nasosnyy\-zavod\-ekaterinburg|apaes|apeks|apen\-group|api\-heat\-transfer|apv|aquasystem|aquatech\-pressmain|arcus|ard\-expansion\-vessels|arderia|ari\-armaturen|ariston|ariston\-group|ariterm|arken|armstrong\-international|astebo|astec|asterion|atag|atb\-prom\-hitter|atlantic|atlas\-copco|atmos|atoma|attack|ausonia|automaticles|azimut\-pk\-azimut|babcock\-wanson|babcock\-wilcox|baelz|baltgaz|baltur|barnaulskiy\-kotelnyy\-zavod\-rosenergo|barnaulskiy\-zavod\-energeticheskogo\-oboru|barriquand|bastion\-teplodom\-skat|baxi|baymak|bbs\-gmbh|belboiler|belenergomash|bell\-gossett\-xylem|bemz|benekov|bentone|bergen\-engines|berkes|bhel|biemmedue|bikz|binder\-energietechnik|biodom|biral|bisan|biyskiy\-zavod\-energeticheskogo\-mashinostroeniya\-bzem|bkez|bkmz|bkstroy|bkza|bkze\-bkze\-ru\-utochnit|blowtherm|bobruyskiy\-mashinostroitelnyy\-zavod\-gms|bono\-energia|boo\-star\-booster|borinskoe\-ishma|borisoglebskiy\-zavod\-otopitelnogo\-oborud|bosch\-home\-comfort|bosch\-industriekessel|br\-tje|brestselmash|broen|brox|brox\-brox|bruno\-generators|bryan\-steam|bsg\-caldaie\-a\-gas|buderus|buran\-boiler|burmeister\-wain\-energy\-bwe|burnham\-commercial|burnit|bwt|byworth\-boilers|bzk\-vo|bzkeo|bzkkotel|bzko|bzkotlomash|c\-r\-i\-pumps|caleffi|calpeda|cambridge\-air\-solutions|caprari|carlieuklima|caros|caterpillar\-cat|cemline|centrica\-business\-solutions\-ener\-g|centrometal|cerney|certuss|cfb\-boilers|cgm\-c\-g\-m\-gruppi\-elettrogeni|chaffoteaux|chapp\-e|cheema\-boilers\-cbl|cherepanovskfermmash|chromalox|chugunoliteynyy\-zavod\-bkmz|cib\-unigas|cimm|clack|clayton\-industries|cleaver\-brooks|cmt\-clima|cnp|cochran|coelmo|columbia\-boiler|combat\-heating\-solutions)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(compte\-r|constant\-power\-solutions|cordivari|cornell\-pump|cosmogas|cotlomash|ctc|ctm\-compagnia\-tecnica\-motori|cuenod|cummins\-power\-generation|dab\-pumps|daesung\-celtic|dagartech|dale\-power\-solutions|danfoss|danstoker|de\-dietrich\-heating|defro|demird\-k\-m|denkar|desmi|dht|dickow\-pumpen|dieffenbacher\-energy\-bertschenergy|dimitrovgradkhimmash|dizelnye\-sistemy|dkm|dungs|dunphy\-combustion|dymoff|dzhileks|e\-c\-a|easco|ebara|ec\-power|eco\-par|ecodense|ecoenergo|ecoflam|ecosystem|ecotermal|ecr\-international|eder\-spirotech|edina|eds\-global|ekin\-industrial\-mit|eko\-prom\-energo|ekotek\-heat\-technology|elbi|elco\-burners|elcos\-power\-generators|electro\-steam\-generator|electrum\-spb|elektroagregat\-kursk|element\-komforta|elvin|emko|emsa\-generator|emta|ena|endress|endress\-hauser|energiya\-nasosy\-i\-armatura\-mnz|energomash|energomehanicheskiy\-zavod|energostandart|energotekhservis\-ets|energy\-gruppi\-elettrogeni|energylogic|enggazprom|engineered\-air|enka|enorpa|entroros|envirochemie|eralp\-boiler\-energy\-technologies|eratic|erensan|eriksen|es\-klass\-klimat\-izgotovitel\-konkretnogo|espa|eta\-heiztechnik|etna\-pump|etra|etro\-elektroagregat\-novosibirsk|etw\-energietechnik|euronord|europower\-generators|evan|everllence|f\-b\-r\-bruciatori|f\-h\-crone|faci|fako|farta|fasenergomash\-fas|fbm\-hudson\-italiana|federal\-gaz|ferraboiler|ferroli\-industrial\-solutions|fg\-wilson|firebird|fisher|fives\-north\-american\-combustion|flamco|flameair|fleck|flexcon\-industries|flowair|flowserve|flucal\-caldeiras|flygt\-xylem|fogo|fondital|forbes\-marshall|fort|fr\-ling|franklin\-electric|frico|frisquet|fulton|funke|g\-kta\-is|galan|galmet|garioni\-naval|gazapparat|gazecos\-gazekos|gazinterm|gazprommash|gefest\-vpr|geffen|gekakonus|genenergy|generac\-industrial\-energy|genesal\-energy|genmac|genpower|gentec\-chp|geosoyuz|geotherm|gestra|getabec|geyzer|geyzer\-eae6f6|ghidini\-benvenuto|gidrodinamika\-minsk|gidrogaz|gidroterm|gidrotermal|giersch|gitral|gk\-atrium\-pikinno|gk\-gidromash\-chelyabinsk|glow\-worm|gms\-livgidromash|gms\-livnynasos|goetze|gorman\-rupp|goulds\-pumps\-itt|gpes|graco|grant|greczka|green\-power\-systems|greers|gretel|grunbeck)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(grundfos|grundfos\-water\-treatment|grupel|gruppa\-kompaniy\-mks|grv\-grv|gskb|guascor\-energy|gucbir\-jenerator|hamworthy\-heating|hansa\-heiztechnik|hanson\-tank|hargassner\-industry\-gilles|heaton|heizomat|heiztechnik|hermes|hermetic\-pumpen|herz\-energietechnik|hi\-therm|hidrotank|himoinsa|hkb\-boiler\-solutions|hks\-lazar|homa\-pumpen|hortek\-hl|hoval|hrs\-heat\-exchangers|hti\-gesab|htp|htt\-energy|hubert|huntel|hurst\-boiler\-welding|i\-var\-industry\-s\-r\-l|ibaiondo|ici\-caldaie\-lcz|ideal\-heating\-commercial|imera|imi\-pneumatex|immergas|immerheat|imp\-pumps|indeck\-group|industrial\-combustion|inmesol|innio\-jenbacher|innio\-waukesha|intec\-engineering|intergas|intois|iran\-radiator|irbis\-bor|isgec\-heavy\-engineering|isimek|istal|istok|istratekh|italtherm|iwaki|izgotovitel\-zavisit\-ot\-serii\-dlya\-nobby|jcb\-power\-products|jemix|jeremias|john\-thompson|john\-zink\-hamworthy\-combustion|johnson\-pump|johnston\-boiler|jumag|jumo|justsen\-energiteknik\-euro\-therm|kaiquan|kalvis|kamskiy\-zavod\-gazovogo\-oborudovaniya|kas\-kad|katayskiy\-nasosnyy\-zavod\-knz|kaukora\-oy|kawasaki\-thermal\-engineering|kazkotloservis|kelet|kelvion|keo|keywarm|kirloskar\-brothers\-kbl|kirovskie\-kotly|kirros\-kotel|kiturami|kj\-power|kofen|kohlbach\-energieanlagen|kolomenskiy\-zavod|koloss\-koloss|komforts|komkont|kommun|kompas|koncern\-kemz|koncern\-medved\-proizvodstvo\-kotlov|kospel|kostrzewa|kot\-ospaw|kotel\-bogatyr|kotel\-oskol|kotel122|kotelnyy\-zavod\-bamz|kotelnyy\-zavod\-tehmashinzhiniring|kotelnyy\-zavod\-vektor|kotlosnab|kotlostroyservis|kotly\-svoboda|kozlusan|kroll\-energy|kromschroder|krzaczek|ksb|ksuv\-verhnerusskie\-kommunalnye\-sistemy|kts\-bulat|kw\-energie\-smartblock|kwb|kzko\-identifikaciya\-po\-domenu\-ne\-zaversh|laars|laggartt|lambion\-energy\-solutions|lamborghini\-calor|lattner\-boiler|lavart|lavoro\-eco\-lavoro\-pro|lb\-white|ld|lemaks|leo\-group|leroux\-lotz\-technologies|leser|lewa|liancheng\-pump|liepsnel|linka\-energy|lochinvar|logika|lowara\-xylem|lugaterm\-lokomotiv\-servis\-rostov|lutex|macchi|madas|maga|maktek|manchester\-tank|marcante\-serbatoi|mareli\-systems|mark\-climate\-technology|masdaf|mashimpeks|master\-climate\-solutions)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(mawera|mering|metal\-fach\-technika\-grzewcza|metalerg|meteor\-thermo|milton\-roy|mimaks|mimsan|mingazzini|minskiy\-motornyy\-zavod\-mmz|minskiy\-zavod\-otopitelnogo\-oborudovaniya|miura|mizudo|modine|mosa|mosoblgaztehnika\-moguchi|motorgas|msv\-nasko|mtm\-energia|mtu\-rolls\-royce\-power\-systems|mwm|mz\-potok|navien|nbe|nedelka|neftemash\-sapkon|nem\-energy|nema\-winkelmann|neo\-term|netzsch\-pumps\-systems|new\-yorker\-boiler|nibe|nikkiso|niversal\-kazan|nmak|nmk|nobel|nord|nordmatic|norgas\-izgotovitel\-utochnyaetsya|nortec|npk\-mediana\-filtr|npo\-ges\-gazovye\-elektrostantsii|npo\-teplovey|npogarant|npts\-promvodochistka|nrg\-energy\-energo\-tsentr|nu\-way|nvsk|nzeo|nzgu|oaozko|oasis|octane|oilon|onis\-visa\-visa\-s\-p\-a|opop|osby\-parca|oven|pakole|parat\-halvorsen|pargarant|parker\-boiler|parpol|patterson\-kelley|pavlovskiy\-kotelnyy\-zavod|pbs\-power\-equipment|pedrollo|peerless\-pb\-heat|pekos|pelletron\-pelletron|pelltech|pem\-energo|penzkompressormash|pereko|permskie\-nasosy|pietro\-fiorentini|piramida\-alterm|pirobloc|piterenergomash|pkaem|pkko|pkpotenzial|polykraft|polytechnik|ponast|power\-flame|powrmatic|pramac|precision\-boilers|premiumgaz|proboilers|proinstrument\-parogenerator\-pee|promburvod|prometey54|prominent|promobespechenie|promteplo|promyshlennaya\-kompaniya\-elman|protherm|proton|pskovkotel|psm|pumpman|quwatt|r\-schmitt\-enertec|raab|radiant|ravikom\-m|raypak|rbi|reflex|regionalnye\-otopitelnye\-sistemy\-teplo|rehlko|reimers\-electra\-steam|remeha|remming|rendamax|rentech\-boiler\-systems|resurs\-elektroterm|reznor|richard\-kablitz|rid\-r\-i\-d\-gmbh|ridan|riello|riexpo|riley\-power|rim\-group|riman|rinnai|rite\-boilers|rmb\-energie\-neotower|rmz\-energoprommetall|roberts\-gordon\-uk\-ltd\-istoricheskie\-comb|robur|roda|rolt\-group|rommer|rosemount|rosma|rossen|rostovgazoapparat|rostzip|ruhrpumpen|rumo|rusatom\-elektrotekhmash|rusflam\-proizvodstvennaya\-gruppa\-izgotov|rusnit|russkie\-kotly\-beril|saacke|saer\-elettropompe|samson|sandpiper\-warren\-rupp|sarzem|sas\-zmk\-sas|saunier\-duval|savitr|schiedel|schneider\-kessel\-berlin|schuster|seepex|sefako|segnetics|seitron|sellers\-manufacturing|selnikel|semm|senertec\-dachs|servisgaz)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(serviskomplekt|ses\-tlma\-e|sfera\-zavod|shakti\-pumps|shebekinskiy\-mashinostroitelnyy\-zavod\-kvant|shimge|shinhoo|sibem\-bkz|sibiria\-pk\-kotlomash|sibkotlomash|sibpromenergo|sibstrong|sibteplomash22|sibtm|siemens|sigma\-thermal|signal\-ezot|signal\-teplotehnika|sime|sintezboiler|sioux\-corporation|sirius\-izgotovitel\-utochnyaetsya|smith\-boilers|sokratherm|solarfocus|sondex|sp\-merkuriy|specmontazhnaladka|speroni|spirax\-sarco|spirotech|standardkessel\-baumgarte|standart\-pompa|stankoterm|start|steam\-technologies|steamexpert|steampressor\-hybrid|steamrator|stemi|sten\-karakan|stoker\-ermak|stout|strebel|stropuva|sugimat|sulzer|sumitomo\-shi\-fw|sundyne|superior\-boiler|svetlobor|svn\-pump|swep|systema|taco\-comfort\-solutions|taganrog\-gazoapparat|taifu|takuma|tanpera|tansu\-industrial|tapflo|tartarini|td\-veles\-elektro\-electrovel|tecnoclima|tecnogen|tedom|tehnofleym|tekh\-gk\-tekh|tekhekspo|tekla|teksan|temron|teplodar|teploelektromash|teplofor|teplokom|teplomash|teplorus\-dobrynya|teploteks\-apv|teplov|termanik|termata|termatec|termik|termodinamik|termokraft|termorobot|termotek|termowood|teyvi|the\-john\-wood\-company|thermal\-solutions|thermax|thermex|thermobile|thermoflux|thermogroup|thermojet|thermona|thermostahl\-solar|thrush\-co|tiatron|tis|titan|tkz|torishima|transneft\-neftyanye\-nasosy\-tnn|tranter|trayan|trevil|tss\-tss|tsurumi|tts\-boilers|turbonasos|turboterm|tuymazinskiy\-kotelnyy\-zavod|tztis|uni\-fitt|unical|unidzhibi|unilux\-advanced\-manufacturing|unipump|unisteam|ural\-mikma\-term|ural\-power|uralgidromash|uralkotel|uralskiy\-zavod\-kotelnogo\-oborudovaniya|uraltermosvar|uralzavod\-kotel|uran\-zavod\-kotlov\-i\-kotelnyh|urbas\-maschinenfabrik|urgk|utomprom|v\-rmebaronen|vahterus|vaillant|valdayskiy\-mekhanicheskiy\-zavod|valdex|valfex|valmet|valsteam\-adca|valtec|vapor\-boilers|vapor\-power|varem|varm|vecoster|veolia\-water\-technologies|vepr|verder\-verder\-liquids|vetros|vezuviy|victory\-energy|viessmann\-vitomax|vikhr|viking\-pump|villina|vinteplo\-vin|vkk\-standardkessel\-k\-then|vkkgroup|vmex\-turaz\-group|vok\-ra|vskz|vtek43|vts\-group|vulkan|vulkan\-rus|vutherm|vyncke|vzlet|w\-e\-b|wangen\-pumpen|warmflow|wartsila|wates)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^manufacturers/(watson\-mcdaniel|watts|webster\-combustion|weil\-mclain|weishaupt|weiss\-france\-nergie|welland\-power|wessels\-company|wester|wheeler\-tank\-manufacturing|wiesberg|wika|wilden\-psg\-dover|williams\-davis\-boilers|wilo|windhager|winterwarm|wirbel|wolf|worcester\-bosch|wpil|wyberg|yahtec|yamada\-pump|ygnis|york\-shipley\-global|yugenergoprom|zander\-ingestr\-m|zaomes|zavod\-bronya\-termokontur|zavod\-im\-gadzhieva|zavod\-konord|zavod\-master|zavod\-promyshlennyh\-kotlov\-energetik|zeeco|zenessis|zeo\-energostal|zeromax44|zetkama|zhukovskiy\-mashinostroitelnyy\-zavod|zilmet|ziosab|zota|zozen\-boiler|zvezda\-energokompleks|zzbo)(?:/index\.html|/?)$ https://kotly.pro/$1/ [R=301,L,NE]
+# Preserve obsolete pagination URLs after restoring independent brands.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/tiatron/page/3(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/tiatron/page/2/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:3|%223%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/tiatron(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/tiatron/page/2/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/wyberg/page/6(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:6|%226%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/wyberg(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/wyberg/page/7(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:7|%227%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/wyberg(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/wyberg/page/8(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:8|%228%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/wyberg(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/wyberg/page/5/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+# Old query pagination redirects to the same complete static page.
+# Preserve other query parameters; remove only the page parameter.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(2g\-energy|aalborg\-energie\-technik\-aet|aatanks|ab\-co\-tt\-boilers|ab\-ecomax|absolutaire|ac\-boilers\-ansaldo\-boilers|acs|acv|adin|adl|aerco|aic|aikon|ait\-stein|aj\-power|akkaya|akmz|aksa\-power\-generation|akvafor|akvario\-aquario|akz22|al\-kotel|alanga\-boiler\-system|alarko|alba\-steam\-generator|alfa\-laval|alfa\-laval\-aalborg|alimar|alltherm|allweiler|alphatherm|altaymash\-altayskiy\-mashinostroitel|altayskiy\-kotelnyy\-zavod\-energoservis|ambitermo|american\-wheatley|amtrol|andritz|ao\-lgm|ao\-nasosnyy\-zavod\-ekaterinburg|apaes|apeks|apen\-group|api\-heat\-transfer|apv|aquasystem|aquatech\-pressmain|arcus|ard\-expansion\-vessels|arderia|ari\-armaturen|ariston|ariston\-group|ariterm|arken|armstrong\-international|astebo|astec|asterion|atag|atb\-prom\-hitter|atlantic|atlas\-copco|atmos|atoma|attack|ausonia|automaticles|azimut\-pk\-azimut|babcock\-wanson|babcock\-wilcox|baelz|baltgaz|baltur|barnaulskiy\-kotelnyy\-zavod\-rosenergo|barnaulskiy\-zavod\-energeticheskogo\-oboru|barriquand|bastion\-teplodom\-skat|baxi|baymak|bbs\-gmbh|belboiler|belenergomash|bell\-gossett\-xylem|bemz|benekov|bentone|bergen\-engines|berkes|bhel|biemmedue|bikz|binder\-energietechnik|biodom|biral|bisan|biyskiy\-zavod\-energeticheskogo\-mashinostroeniya\-bzem|bkez|bkmz|bkstroy|bkza|bkze\-bkze\-ru\-utochnit|blowtherm|bobruyskiy\-mashinostroitelnyy\-zavod\-gms|bono\-energia|boo\-star\-booster|borinskoe\-ishma|borisoglebskiy\-zavod\-otopitelnogo\-oborud|bosch\-home\-comfort|bosch\-industriekessel|br\-tje|brestselmash|broen|brox|brox\-brox|bruno\-generators|bryan\-steam|bsg\-caldaie\-a\-gas|buderus|buran\-boiler|burmeister\-wain\-energy\-bwe|burnham\-commercial|burnit|bwt|byworth\-boilers|bzk\-vo|bzkeo|bzkkotel|bzko|bzkotlomash|c\-r\-i\-pumps|caleffi|calpeda|cambridge\-air\-solutions|caprari|carlieuklima|caros|caterpillar\-cat|cemline|centrica\-business\-solutions\-ener\-g|centrometal|cerney|certuss|cfb\-boilers|cgm\-c\-g\-m\-gruppi\-elettrogeni|chaffoteaux|chapp\-e|cheema\-boilers\-cbl|cherepanovskfermmash|chromalox|chugunoliteynyy\-zavod\-bkmz|cib\-unigas|cimm|clack|clayton\-industries|cleaver\-brooks|cmt\-clima|cnp|cochran|coelmo|columbia\-boiler|combat\-heating\-solutions)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(compte\-r|constant\-power\-solutions|cordivari|cornell\-pump|cosmogas|cotlomash|ctc|ctm\-compagnia\-tecnica\-motori|cuenod|cummins\-power\-generation|dab\-pumps|daesung\-celtic|dagartech|dale\-power\-solutions|danfoss|danstoker|de\-dietrich\-heating|defro|demird\-k\-m|denkar|desmi|dht|dickow\-pumpen|dieffenbacher\-energy\-bertschenergy|dimitrovgradkhimmash|dizelnye\-sistemy|dkm|dungs|dunphy\-combustion|dymoff|dzhileks|e\-c\-a|easco|ebara|ec\-power|eco\-par|ecodense|ecoenergo|ecoflam|ecosystem|ecotermal|ecr\-international|eder\-spirotech|edina|eds\-global|ekin\-industrial\-mit|eko\-prom\-energo|ekotek\-heat\-technology|elbi|elco\-burners|elcos\-power\-generators|electro\-steam\-generator|electrum\-spb|elektroagregat\-kursk|element\-komforta|elvin|emko|emsa\-generator|emta|ena|endress|endress\-hauser|energiya\-nasosy\-i\-armatura\-mnz|energomash|energomehanicheskiy\-zavod|energostandart|energotekhservis\-ets|energy\-gruppi\-elettrogeni|energylogic|enggazprom|engineered\-air|enka|enorpa|entroros|envirochemie|eralp\-boiler\-energy\-technologies|eratic|erensan|eriksen|es\-klass\-klimat\-izgotovitel\-konkretnogo|espa|eta\-heiztechnik|etna\-pump|etra|etro\-elektroagregat\-novosibirsk|etw\-energietechnik|euronord|europower\-generators|evan|everllence|f\-b\-r\-bruciatori|f\-h\-crone|faci|fako|farta|fasenergomash\-fas|fbm\-hudson\-italiana|federal\-gaz|ferraboiler|ferroli\-industrial\-solutions|fg\-wilson|firebird|fisher|fives\-north\-american\-combustion|flamco|flameair|fleck|flexcon\-industries|flowair|flowserve|flucal\-caldeiras|flygt\-xylem|fogo|fondital|forbes\-marshall|fort|fr\-ling|franklin\-electric|frico|frisquet|fulton|funke|g\-kta\-is|galan|galmet|garioni\-naval|gazapparat|gazecos\-gazekos|gazinterm|gazprommash|gefest\-vpr|geffen|gekakonus|genenergy|generac\-industrial\-energy|genesal\-energy|genmac|genpower|gentec\-chp|geosoyuz|geotherm|gestra|getabec|geyzer|geyzer\-eae6f6|ghidini\-benvenuto|gidrodinamika\-minsk|gidrogaz|gidroterm|gidrotermal|giersch|gitral|gk\-atrium\-pikinno|gk\-gidromash\-chelyabinsk|glow\-worm|gms\-livgidromash|gms\-livnynasos|goetze|gorman\-rupp|goulds\-pumps\-itt|gpes|graco|grant|greczka|green\-power\-systems|greers|gretel|grunbeck)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(grundfos|grundfos\-water\-treatment|grupel|gruppa\-kompaniy\-mks|grv\-grv|gskb|guascor\-energy|gucbir\-jenerator|hamworthy\-heating|hansa\-heiztechnik|hanson\-tank|hargassner\-industry\-gilles|heaton|heizomat|heiztechnik|hermes|hermetic\-pumpen|herz\-energietechnik|hi\-therm|hidrotank|himoinsa|hkb\-boiler\-solutions|hks\-lazar|homa\-pumpen|hortek\-hl|hoval|hrs\-heat\-exchangers|hti\-gesab|htp|htt\-energy|hubert|huntel|hurst\-boiler\-welding|i\-var\-industry\-s\-r\-l|ibaiondo|ici\-caldaie\-lcz|ideal\-heating\-commercial|imera|imi\-pneumatex|immergas|immerheat|imp\-pumps|indeck\-group|industrial\-combustion|inmesol|innio\-jenbacher|innio\-waukesha|intec\-engineering|intergas|intois|iran\-radiator|irbis\-bor|isgec\-heavy\-engineering|isimek|istal|istok|istratekh|italtherm|iwaki|izgotovitel\-zavisit\-ot\-serii\-dlya\-nobby|jcb\-power\-products|jemix|jeremias|john\-thompson|john\-zink\-hamworthy\-combustion|johnson\-pump|johnston\-boiler|jumag|jumo|justsen\-energiteknik\-euro\-therm|kaiquan|kalvis|kamskiy\-zavod\-gazovogo\-oborudovaniya|kas\-kad|katayskiy\-nasosnyy\-zavod\-knz|kaukora\-oy|kawasaki\-thermal\-engineering|kazkotloservis|kelet|kelvion|keo|keywarm|kirloskar\-brothers\-kbl|kirovskie\-kotly|kirros\-kotel|kiturami|kj\-power|kofen|kohlbach\-energieanlagen|kolomenskiy\-zavod|koloss\-koloss|komforts|komkont|kommun|kompas|koncern\-kemz|koncern\-medved\-proizvodstvo\-kotlov|kospel|kostrzewa|kot\-ospaw|kotel\-bogatyr|kotel\-oskol|kotel122|kotelnyy\-zavod\-bamz|kotelnyy\-zavod\-tehmashinzhiniring|kotelnyy\-zavod\-vektor|kotlosnab|kotlostroyservis|kotly\-svoboda|kozlusan|kroll\-energy|kromschroder|krzaczek|ksb|ksuv\-verhnerusskie\-kommunalnye\-sistemy|kts\-bulat|kw\-energie\-smartblock|kwb|kzko\-identifikaciya\-po\-domenu\-ne\-zaversh|laars|laggartt|lambion\-energy\-solutions|lamborghini\-calor|lattner\-boiler|lavart|lavoro\-eco\-lavoro\-pro|lb\-white|ld|lemaks|leo\-group|leroux\-lotz\-technologies|leser|lewa|liancheng\-pump|liepsnel|linka\-energy|lochinvar|logika|lowara\-xylem|lugaterm\-lokomotiv\-servis\-rostov|lutex|macchi|madas|maga|maktek|manchester\-tank|marcante\-serbatoi|mareli\-systems|mark\-climate\-technology|masdaf|mashimpeks|master\-climate\-solutions)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(mawera|mering|metal\-fach\-technika\-grzewcza|metalerg|meteor\-thermo|milton\-roy|mimaks|mimsan|mingazzini|minskiy\-motornyy\-zavod\-mmz|minskiy\-zavod\-otopitelnogo\-oborudovaniya|miura|mizudo|modine|mosa|mosoblgaztehnika\-moguchi|motorgas|msv\-nasko|mtm\-energia|mtu\-rolls\-royce\-power\-systems|mwm|mz\-potok|navien|nbe|nedelka|neftemash\-sapkon|nem\-energy|nema\-winkelmann|neo\-term|netzsch\-pumps\-systems|new\-yorker\-boiler|nibe|nikkiso|niversal\-kazan|nmak|nmk|nobel|nord|nordmatic|norgas\-izgotovitel\-utochnyaetsya|nortec|npk\-mediana\-filtr|npo\-ges\-gazovye\-elektrostantsii|npo\-teplovey|npogarant|npts\-promvodochistka|nrg\-energy\-energo\-tsentr|nu\-way|nvsk|nzeo|nzgu|oaozko|oasis|octane|oilon|onis\-visa\-visa\-s\-p\-a|opop|osby\-parca|oven|pakole|parat\-halvorsen|pargarant|parker\-boiler|parpol|patterson\-kelley|pavlovskiy\-kotelnyy\-zavod|pbs\-power\-equipment|pedrollo|peerless\-pb\-heat|pekos|pelletron\-pelletron|pelltech|pem\-energo|penzkompressormash|pereko|permskie\-nasosy|pietro\-fiorentini|piramida\-alterm|pirobloc|piterenergomash|pkaem|pkko|pkpotenzial|polykraft|polytechnik|ponast|power\-flame|powrmatic|pramac|precision\-boilers|premiumgaz|proboilers|proinstrument\-parogenerator\-pee|promburvod|prometey54|prominent|promobespechenie|promteplo|promyshlennaya\-kompaniya\-elman|protherm|proton|pskovkotel|psm|pumpman|quwatt|r\-schmitt\-enertec|raab|radiant|ravikom\-m|raypak|rbi|reflex|regionalnye\-otopitelnye\-sistemy\-teplo|rehlko|reimers\-electra\-steam|remeha|remming|rendamax|rentech\-boiler\-systems|resurs\-elektroterm|reznor|richard\-kablitz|rid\-r\-i\-d\-gmbh|ridan|riello|riexpo|riley\-power|rim\-group|riman|rinnai|rite\-boilers|rmb\-energie\-neotower|rmz\-energoprommetall|roberts\-gordon\-uk\-ltd\-istoricheskie\-comb|robur|roda|rolt\-group|rommer|rosemount|rosma|rossen|rostovgazoapparat|rostzip|ruhrpumpen|rumo|rusatom\-elektrotekhmash|rusflam\-proizvodstvennaya\-gruppa\-izgotov|rusnit|russkie\-kotly\-beril|saacke|saer\-elettropompe|samson|sandpiper\-warren\-rupp|sarzem|sas\-zmk\-sas|saunier\-duval|savitr|schiedel|schneider\-kessel\-berlin|schuster|seepex|sefako|segnetics|seitron|sellers\-manufacturing|selnikel|semm|senertec\-dachs|servisgaz)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(serviskomplekt|ses\-tlma\-e|sfera\-zavod|shakti\-pumps|shebekinskiy\-mashinostroitelnyy\-zavod\-kvant|shimge|shinhoo|sibem\-bkz|sibiria\-pk\-kotlomash|sibkotlomash|sibpromenergo|sibstrong|sibteplomash22|sibtm|siemens|sigma\-thermal|signal\-ezot|signal\-teplotehnika|sime|sintezboiler|sioux\-corporation|sirius\-izgotovitel\-utochnyaetsya|smith\-boilers|sokratherm|solarfocus|sondex|sp\-merkuriy|specmontazhnaladka|speroni|spirax\-sarco|spirotech|standardkessel\-baumgarte|standart\-pompa|stankoterm|start|steam\-technologies|steamexpert|steampressor\-hybrid|steamrator|stemi|sten\-karakan|stoker\-ermak|stout|strebel|stropuva|sugimat|sulzer|sumitomo\-shi\-fw|sundyne|superior\-boiler|svetlobor|svn\-pump|swep|systema|taco\-comfort\-solutions|taganrog\-gazoapparat|taifu|takuma|tanpera|tansu\-industrial|tapflo|tartarini|td\-veles\-elektro\-electrovel|tecnoclima|tecnogen|tedom|tehnofleym|tekh\-gk\-tekh|tekhekspo|tekla|teksan|temron|teplodar|teploelektromash|teplofor|teplokom|teplomash|teplorus\-dobrynya|teploteks\-apv|teplov|termanik|termata|termatec|termik|termodinamik|termokraft|termorobot|termotek|termowood|teyvi|the\-john\-wood\-company|thermal\-solutions|thermax|thermex|thermobile|thermoflux|thermogroup|thermojet|thermona|thermostahl\-solar|thrush\-co|tiatron|tis|titan|tkz|torishima|transneft\-neftyanye\-nasosy\-tnn|tranter|trayan|trevil|tss\-tss|tsurumi|tts\-boilers|turbonasos|turboterm|tuymazinskiy\-kotelnyy\-zavod|tztis|uni\-fitt|unical|unidzhibi|unilux\-advanced\-manufacturing|unipump|unisteam|ural\-mikma\-term|ural\-power|uralgidromash|uralkotel|uralskiy\-zavod\-kotelnogo\-oborudovaniya|uraltermosvar|uralzavod\-kotel|uran\-zavod\-kotlov\-i\-kotelnyh|urbas\-maschinenfabrik|urgk|utomprom|v\-rmebaronen|vahterus|vaillant|valdayskiy\-mekhanicheskiy\-zavod|valdex|valfex|valmet|valsteam\-adca|valtec|vapor\-boilers|vapor\-power|varem|varm|vecoster|veolia\-water\-technologies|vepr|verder\-verder\-liquids|vetros|vezuviy|victory\-energy|viessmann\-vitomax|vikhr|viking\-pump|villina|vinteplo\-vin|vkk\-standardkessel\-k\-then|vkkgroup|vmex\-turaz\-group|vok\-ra|vskz|vtek43|vts\-group|vulkan|vulkan\-rus|vutherm|vyncke|vzlet|w\-e\-b|wangen\-pumpen|warmflow|wartsila|wates)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:1|%221%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(watson\-mcdaniel|watts|webster\-combustion|weil\-mclain|weishaupt|weiss\-france\-nergie|welland\-power|wessels\-company|wester|wheeler\-tank\-manufacturing|wiesberg|wika|wilden\-psg\-dover|williams\-davis\-boilers|wilo|windhager|winterwarm|wirbel|wolf|worcester\-bosch|wpil|wyberg|yahtec|yamada\-pump|ygnis|york\-shipley\-global|yugenergoprom|zander\-ingestr\-m|zaomes|zavod\-bronya\-termokontur|zavod\-im\-gadzhieva|zavod\-konord|zavod\-master|zavod\-promyshlennyh\-kotlov\-energetik|zeeco|zenessis|zeo\-energostal|zeromax44|zetkama|zhukovskiy\-mashinostroitelnyy\-zavod|zilmet|ziosab|zota|zozen\-boiler|zvezda\-energokompleks|zzbo)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:2|%222%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(arcus|babcock\-wanson|baltur|bisan|bono\-energia|bzk\-vo|dkm|ekotek\-heat\-technology|energostandart|erensan|faci|ferroli\-industrial\-solutions|geosoyuz|gskb|hermes|huntel|i\-var\-industry\-s\-r\-l|kompas|laggartt|lamborghini\-calor|lavart|meteor\-thermo|nobel|nord|nordmatic|pkaem|polykraft|premiumgaz|pskovkotel|riexpo|rim\-group|rossen|temron|teplofor|termata|tiatron|uralzavod\-kotel|valdex|vecoster|vskz|vtek43|wester|wyberg|yahtec|yugenergoprom|ziosab|zota|zzbo)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/2/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:3|%223%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(arcus|baltur|bono\-energia|bzk\-vo|dkm|erensan|faci|ferroli\-industrial\-solutions|hermes|i\-var\-industry\-s\-r\-l|lavart|meteor\-thermo|nobel|nord|nordmatic|polykraft|riexpo|rossen|temron|teplofor|tiatron|vskz|wyberg|ziosab|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/3/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:4|%224%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(arcus|baltur|dkm|erensan|faci|ferroli\-industrial\-solutions|hermes|i\-var\-industry\-s\-r\-l|lavart|nobel|polykraft|teplofor|wyberg|ziosab|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/4/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:5|%225%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(arcus|baltur|dkm|erensan|ferroli\-industrial\-solutions|i\-var\-industry\-s\-r\-l|teplofor|wyberg|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/5/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:6|%226%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(arcus|baltur|erensan|ferroli\-industrial\-solutions|i\-var\-industry\-s\-r\-l|teplofor|wyberg|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/6/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:7|%227%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|ferroli\-industrial\-solutions|i\-var\-industry\-s\-r\-l|teplofor|wyberg|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/7/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:8|%228%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|ferroli\-industrial\-solutions|i\-var\-industry\-s\-r\-l|teplofor|wyberg|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/8/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:9|%229%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|teplofor|zota)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/9/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:10|%2210%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|teplofor)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/10/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:11|%2211%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|teplofor)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/11/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:12|%2212%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|teplofor)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/12/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:13|%2213%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur|teplofor)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/13/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:14|%2214%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/14/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:15|%2215%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/15/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:16|%2216%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/16/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:17|%2217%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/17/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)page=[^&]*&(?:[^&]*&)*page= [NC]
+RewriteCond %{QUERY_STRING} ^((?:[^&]*&)*)page=(?:18|%2218%22)(?:&(.*))?$ [NC]
+RewriteRule ^modeli/marki/(baltur)(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/page/18/?%1%2 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(2g\-energy|aalborg\-energie\-technik\-aet|aatanks|ab\-co\-tt\-boilers|ab\-ecomax|absolutaire|ac\-boilers\-ansaldo\-boilers|acs|acv|adin|adl|aerco|aic|aikon|ait\-stein|aj\-power|akkaya|akmz|aksa\-power\-generation|akvafor|akvario\-aquario|akz22|al\-kotel|alanga\-boiler\-system|alarko|alba\-steam\-generator|alfa\-laval|alfa\-laval\-aalborg|alimar|alltherm|allweiler|alphatherm|altaymash\-altayskiy\-mashinostroitel|altayskiy\-kotelnyy\-zavod\-energoservis|ambitermo|american\-wheatley|amtrol|andritz|ao\-lgm|ao\-nasosnyy\-zavod\-ekaterinburg|apaes|apeks|apen\-group|api\-heat\-transfer|apv|aquasystem|aquatech\-pressmain|arcus|ard\-expansion\-vessels|arderia|ari\-armaturen|ariston|ariston\-group|ariterm|arken|armstrong\-international|astebo|astec|asterion|atag|atb\-prom\-hitter|atlantic|atlas\-copco|atmos|atoma|attack|ausonia|automaticles|azimut\-pk\-azimut|babcock\-wanson|babcock\-wilcox|baelz|baltgaz|baltur|barnaulskiy\-kotelnyy\-zavod\-rosenergo|barnaulskiy\-zavod\-energeticheskogo\-oboru|barriquand|bastion\-teplodom\-skat|baxi|baymak|bbs\-gmbh|belboiler|belenergomash|bell\-gossett\-xylem|bemz|benekov|bentone|bergen\-engines|berkes|bhel|biemmedue|bikz|binder\-energietechnik|biodom|biral|bisan|biyskiy\-zavod\-energeticheskogo\-mashinostroeniya\-bzem|bkez|bkmz|bkstroy|bkza|bkze\-bkze\-ru\-utochnit|blowtherm|bobruyskiy\-mashinostroitelnyy\-zavod\-gms|bono\-energia|boo\-star\-booster|borinskoe\-ishma|borisoglebskiy\-zavod\-otopitelnogo\-oborud|bosch\-home\-comfort|bosch\-industriekessel|br\-tje|brestselmash|broen|brox|brox\-brox|bruno\-generators|bryan\-steam|bsg\-caldaie\-a\-gas|buderus|buran\-boiler|burmeister\-wain\-energy\-bwe|burnham\-commercial|burnit|bwt|byworth\-boilers|bzk\-vo|bzkeo|bzkkotel|bzko|bzkotlomash|c\-r\-i\-pumps|caleffi|calpeda|cambridge\-air\-solutions|caprari|carlieuklima|caros|caterpillar\-cat|cemline|centrica\-business\-solutions\-ener\-g|centrometal|cerney|certuss|cfb\-boilers|cgm\-c\-g\-m\-gruppi\-elettrogeni|chaffoteaux|chapp\-e|cheema\-boilers\-cbl|cherepanovskfermmash|chromalox|chugunoliteynyy\-zavod\-bkmz|cib\-unigas|cimm|clack|clayton\-industries|cleaver\-brooks|cmt\-clima|cnp|cochran|coelmo|columbia\-boiler|combat\-heating\-solutions)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(compte\-r|constant\-power\-solutions|cordivari|cornell\-pump|cosmogas|cotlomash|ctc|ctm\-compagnia\-tecnica\-motori|cuenod|cummins\-power\-generation|dab\-pumps|daesung\-celtic|dagartech|dale\-power\-solutions|danfoss|danstoker|de\-dietrich\-heating|defro|demird\-k\-m|denkar|desmi|dht|dickow\-pumpen|dieffenbacher\-energy\-bertschenergy|dimitrovgradkhimmash|dizelnye\-sistemy|dkm|dungs|dunphy\-combustion|dymoff|dzhileks|e\-c\-a|easco|ebara|ec\-power|eco\-par|ecodense|ecoenergo|ecoflam|ecosystem|ecotermal|ecr\-international|eder\-spirotech|edina|eds\-global|ekin\-industrial\-mit|eko\-prom\-energo|ekotek\-heat\-technology|elbi|elco\-burners|elcos\-power\-generators|electro\-steam\-generator|electrum\-spb|elektroagregat\-kursk|element\-komforta|elvin|emko|emsa\-generator|emta|ena|endress|endress\-hauser|energiya\-nasosy\-i\-armatura\-mnz|energomash|energomehanicheskiy\-zavod|energostandart|energotekhservis\-ets|energy\-gruppi\-elettrogeni|energylogic|enggazprom|engineered\-air|enka|enorpa|entroros|envirochemie|eralp\-boiler\-energy\-technologies|eratic|erensan|eriksen|es\-klass\-klimat\-izgotovitel\-konkretnogo|espa|eta\-heiztechnik|etna\-pump|etra|etro\-elektroagregat\-novosibirsk|etw\-energietechnik|euronord|europower\-generators|evan|everllence|f\-b\-r\-bruciatori|f\-h\-crone|faci|fako|farta|fasenergomash\-fas|fbm\-hudson\-italiana|federal\-gaz|ferraboiler|ferroli\-industrial\-solutions|fg\-wilson|firebird|fisher|fives\-north\-american\-combustion|flamco|flameair|fleck|flexcon\-industries|flowair|flowserve|flucal\-caldeiras|flygt\-xylem|fogo|fondital|forbes\-marshall|fort|fr\-ling|franklin\-electric|frico|frisquet|fulton|funke|g\-kta\-is|galan|galmet|garioni\-naval|gazapparat|gazecos\-gazekos|gazinterm|gazprommash|gefest\-vpr|geffen|gekakonus|genenergy|generac\-industrial\-energy|genesal\-energy|genmac|genpower|gentec\-chp|geosoyuz|geotherm|gestra|getabec|geyzer|geyzer\-eae6f6|ghidini\-benvenuto|gidrodinamika\-minsk|gidrogaz|gidroterm|gidrotermal|giersch|gitral|gk\-atrium\-pikinno|gk\-gidromash\-chelyabinsk|glow\-worm|gms\-livgidromash|gms\-livnynasos|goetze|gorman\-rupp|goulds\-pumps\-itt|gpes|graco|grant|greczka|green\-power\-systems|greers|gretel|grunbeck)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(grundfos|grundfos\-water\-treatment|grupel|gruppa\-kompaniy\-mks|grv\-grv|gskb|guascor\-energy|gucbir\-jenerator|hamworthy\-heating|hansa\-heiztechnik|hanson\-tank|hargassner\-industry\-gilles|heaton|heizomat|heiztechnik|hermes|hermetic\-pumpen|herz\-energietechnik|hi\-therm|hidrotank|himoinsa|hkb\-boiler\-solutions|hks\-lazar|homa\-pumpen|hortek\-hl|hoval|hrs\-heat\-exchangers|hti\-gesab|htp|htt\-energy|hubert|huntel|hurst\-boiler\-welding|i\-var\-industry\-s\-r\-l|ibaiondo|ici\-caldaie\-lcz|ideal\-heating\-commercial|imera|imi\-pneumatex|immergas|immerheat|imp\-pumps|indeck\-group|industrial\-combustion|inmesol|innio\-jenbacher|innio\-waukesha|intec\-engineering|intergas|intois|iran\-radiator|irbis\-bor|isgec\-heavy\-engineering|isimek|istal|istok|istratekh|italtherm|iwaki|izgotovitel\-zavisit\-ot\-serii\-dlya\-nobby|jcb\-power\-products|jemix|jeremias|john\-thompson|john\-zink\-hamworthy\-combustion|johnson\-pump|johnston\-boiler|jumag|jumo|justsen\-energiteknik\-euro\-therm|kaiquan|kalvis|kamskiy\-zavod\-gazovogo\-oborudovaniya|kas\-kad|katayskiy\-nasosnyy\-zavod\-knz|kaukora\-oy|kawasaki\-thermal\-engineering|kazkotloservis|kelet|kelvion|keo|keywarm|kirloskar\-brothers\-kbl|kirovskie\-kotly|kirros\-kotel|kiturami|kj\-power|kofen|kohlbach\-energieanlagen|kolomenskiy\-zavod|koloss\-koloss|komforts|komkont|kommun|kompas|koncern\-kemz|koncern\-medved\-proizvodstvo\-kotlov|kospel|kostrzewa|kot\-ospaw|kotel\-bogatyr|kotel\-oskol|kotel122|kotelnyy\-zavod\-bamz|kotelnyy\-zavod\-tehmashinzhiniring|kotelnyy\-zavod\-vektor|kotlosnab|kotlostroyservis|kotly\-svoboda|kozlusan|kroll\-energy|kromschroder|krzaczek|ksb|ksuv\-verhnerusskie\-kommunalnye\-sistemy|kts\-bulat|kw\-energie\-smartblock|kwb|kzko\-identifikaciya\-po\-domenu\-ne\-zaversh|laars|laggartt|lambion\-energy\-solutions|lamborghini\-calor|lattner\-boiler|lavart|lavoro\-eco\-lavoro\-pro|lb\-white|ld|lemaks|leo\-group|leroux\-lotz\-technologies|leser|lewa|liancheng\-pump|liepsnel|linka\-energy|lochinvar|logika|lowara\-xylem|lugaterm\-lokomotiv\-servis\-rostov|lutex|macchi|madas|maga|maktek|manchester\-tank|marcante\-serbatoi|mareli\-systems|mark\-climate\-technology|masdaf|mashimpeks|master\-climate\-solutions)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(mawera|mering|metal\-fach\-technika\-grzewcza|metalerg|meteor\-thermo|milton\-roy|mimaks|mimsan|mingazzini|minskiy\-motornyy\-zavod\-mmz|minskiy\-zavod\-otopitelnogo\-oborudovaniya|miura|mizudo|modine|mosa|mosoblgaztehnika\-moguchi|motorgas|msv\-nasko|mtm\-energia|mtu\-rolls\-royce\-power\-systems|mwm|mz\-potok|navien|nbe|nedelka|neftemash\-sapkon|nem\-energy|nema\-winkelmann|neo\-term|netzsch\-pumps\-systems|new\-yorker\-boiler|nibe|nikkiso|niversal\-kazan|nmak|nmk|nobel|nord|nordmatic|norgas\-izgotovitel\-utochnyaetsya|nortec|npk\-mediana\-filtr|npo\-ges\-gazovye\-elektrostantsii|npo\-teplovey|npogarant|npts\-promvodochistka|nrg\-energy\-energo\-tsentr|nu\-way|nvsk|nzeo|nzgu|oaozko|oasis|octane|oilon|onis\-visa\-visa\-s\-p\-a|opop|osby\-parca|oven|pakole|parat\-halvorsen|pargarant|parker\-boiler|parpol|patterson\-kelley|pavlovskiy\-kotelnyy\-zavod|pbs\-power\-equipment|pedrollo|peerless\-pb\-heat|pekos|pelletron\-pelletron|pelltech|pem\-energo|penzkompressormash|pereko|permskie\-nasosy|pietro\-fiorentini|piramida\-alterm|pirobloc|piterenergomash|pkaem|pkko|pkpotenzial|polykraft|polytechnik|ponast|power\-flame|powrmatic|pramac|precision\-boilers|premiumgaz|proboilers|proinstrument\-parogenerator\-pee|promburvod|prometey54|prominent|promobespechenie|promteplo|promyshlennaya\-kompaniya\-elman|protherm|proton|pskovkotel|psm|pumpman|quwatt|r\-schmitt\-enertec|raab|radiant|ravikom\-m|raypak|rbi|reflex|regionalnye\-otopitelnye\-sistemy\-teplo|rehlko|reimers\-electra\-steam|remeha|remming|rendamax|rentech\-boiler\-systems|resurs\-elektroterm|reznor|richard\-kablitz|rid\-r\-i\-d\-gmbh|ridan|riello|riexpo|riley\-power|rim\-group|riman|rinnai|rite\-boilers|rmb\-energie\-neotower|rmz\-energoprommetall|roberts\-gordon\-uk\-ltd\-istoricheskie\-comb|robur|roda|rolt\-group|rommer|rosemount|rosma|rossen|rostovgazoapparat|rostzip|ruhrpumpen|rumo|rusatom\-elektrotekhmash|rusflam\-proizvodstvennaya\-gruppa\-izgotov|rusnit|russkie\-kotly\-beril|saacke|saer\-elettropompe|samson|sandpiper\-warren\-rupp|sarzem|sas\-zmk\-sas|saunier\-duval|savitr|schiedel|schneider\-kessel\-berlin|schuster|seepex|sefako|segnetics|seitron|sellers\-manufacturing|selnikel|semm|senertec\-dachs|servisgaz)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(serviskomplekt|ses\-tlma\-e|sfera\-zavod|shakti\-pumps|shebekinskiy\-mashinostroitelnyy\-zavod\-kvant|shimge|shinhoo|sibem\-bkz|sibiria\-pk\-kotlomash|sibkotlomash|sibpromenergo|sibstrong|sibteplomash22|sibtm|siemens|sigma\-thermal|signal\-ezot|signal\-teplotehnika|sime|sintezboiler|sioux\-corporation|sirius\-izgotovitel\-utochnyaetsya|smith\-boilers|sokratherm|solarfocus|sondex|sp\-merkuriy|specmontazhnaladka|speroni|spirax\-sarco|spirotech|standardkessel\-baumgarte|standart\-pompa|stankoterm|start|steam\-technologies|steamexpert|steampressor\-hybrid|steamrator|stemi|sten\-karakan|stoker\-ermak|stout|strebel|stropuva|sugimat|sulzer|sumitomo\-shi\-fw|sundyne|superior\-boiler|svetlobor|svn\-pump|swep|systema|taco\-comfort\-solutions|taganrog\-gazoapparat|taifu|takuma|tanpera|tansu\-industrial|tapflo|tartarini|td\-veles\-elektro\-electrovel|tecnoclima|tecnogen|tedom|tehnofleym|tekh\-gk\-tekh|tekhekspo|tekla|teksan|temron|teplodar|teploelektromash|teplofor|teplokom|teplomash|teplorus\-dobrynya|teploteks\-apv|teplov|termanik|termata|termatec|termik|termodinamik|termokraft|termorobot|termotek|termowood|teyvi|the\-john\-wood\-company|thermal\-solutions|thermax|thermex|thermobile|thermoflux|thermogroup|thermojet|thermona|thermostahl\-solar|thrush\-co|tiatron|tis|titan|tkz|torishima|transneft\-neftyanye\-nasosy\-tnn|tranter|trayan|trevil|tss\-tss|tsurumi|tts\-boilers|turbonasos|turboterm|tuymazinskiy\-kotelnyy\-zavod|tztis|uni\-fitt|unical|unidzhibi|unilux\-advanced\-manufacturing|unipump|unisteam|ural\-mikma\-term|ural\-power|uralgidromash|uralkotel|uralskiy\-zavod\-kotelnogo\-oborudovaniya|uraltermosvar|uralzavod\-kotel|uran\-zavod\-kotlov\-i\-kotelnyh|urbas\-maschinenfabrik|urgk|utomprom|v\-rmebaronen|vahterus|vaillant|valdayskiy\-mekhanicheskiy\-zavod|valdex|valfex|valmet|valsteam\-adca|valtec|vapor\-boilers|vapor\-power|varem|varm|vecoster|veolia\-water\-technologies|vepr|verder\-verder\-liquids|vetros|vezuviy|victory\-energy|viessmann\-vitomax|vikhr|viking\-pump|villina|vinteplo\-vin|vkk\-standardkessel\-k\-then|vkkgroup|vmex\-turaz\-group|vok\-ra|vskz|vtek43|vts\-group|vulkan|vulkan\-rus|vutherm|vyncke|vzlet|w\-e\-b|wangen\-pumpen|warmflow|wartsila|wates)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^modeli/marki/(watson\-mcdaniel|watts|webster\-combustion|weil\-mclain|weishaupt|weiss\-france\-nergie|welland\-power|wessels\-company|wester|wheeler\-tank\-manufacturing|wiesberg|wika|wilden\-psg\-dover|williams\-davis\-boilers|wilo|windhager|winterwarm|wirbel|wolf|worcester\-bosch|wpil|wyberg|yahtec|yamada\-pump|ygnis|york\-shipley\-global|yugenergoprom|zander\-ingestr\-m|zaomes|zavod\-bronya\-termokontur|zavod\-im\-gadzhieva|zavod\-konord|zavod\-master|zavod\-promyshlennyh\-kotlov\-energetik|zeeco|zenessis|zeo\-energostal|zeromax44|zetkama|zhukovskiy\-mashinostroitelnyy\-zavod|zilmet|ziosab|zota|zozen\-boiler|zvezda\-energokompleks|zzbo)/page/1(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/$1/ [R=301,L,NE]
+# Stage 10 pagination
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/ridan(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/ridan/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/etra(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/etra/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/swep(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/swep/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/danfoss(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/danfoss/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?3(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/danfoss(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/danfoss/page/3/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?4(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/danfoss(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/danfoss/page/4/ [R=301,L,NE,QSD]
+# Stage 11 pagination
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/mwm(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/mwm/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/2g\-energy(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/2g-energy/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?3(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/2g\-energy(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/2g-energy/page/3/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/tedom(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/tedom/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/fasenergomash\-fas(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/fasenergomash-fas/page/2/ [R=301,L,NE,QSD]
+# Stage 12 pagination
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/psm(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/psm/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?3(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/psm(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/psm/page/3/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/tss\-tss(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/tss-tss/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} ^page=(?:%22)?2(?:%22)?$ [NC]
+RewriteRule ^modeli/marki/apaes(?:/index\.html|/?)$ https://kotly.pro/modeli/marki/apaes/page/2/ [R=301,L,NE,QSD]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{QUERY_STRING} (^|&)page= [NC]
+RewriteRule ^modeli/marki/[^/]+(?:/index\.html|/?)$ - [R=404,L]
+# Explicit index.html requests, never DirectoryIndex subrequests.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s]) [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*/)?index\.html$ https://kotly.pro/$1 [R=301,L,NE]
+# One slash for existing static HTML directories.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ https://kotly.pro/$1/ [R=301,L,NE]
+# Host/scheme fallback follows path rules: aliases use one step.
+# HTTPS is terminated by the REG.RU proxy. Only an explicit HTTP flag
+# triggers this fallback. Missing proxy flags are handled in the panel;
+# do not replace the exact ^http$ condition with !https without checking.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+RewriteRule ^ https://kotly.pro%{REQUEST_URI} [R=301,L,NE]
+# Canonical host is fixed, never constructed from untrusted Host.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^www\.kotly\.pro(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://kotly.pro%{REQUEST_URI} [R=301,L,NE]
+# Search/filter combinations are usable but are not SEO landings.
+RewriteCond %{QUERY_STRING} (^|&)(q|region|line|country|type|fuel|power|steam|sort|series|ask|accepted|cat|brand|maxPower|minPower|hxType|gpFuel|dgVoltage)= [NC]
+RewriteRule ^ - [E=KOTLY_NOINDEX:1]
+# Serve real paths; missing paths retain the native 404 status.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Robots-Tag "noindex, follow" env=KOTLY_NOINDEX
+<FilesMatch "^(404|bot-check)\.html$">
+Header always set X-Robots-Tag "noindex, follow"
+</FilesMatch>
+<Files "index.html">
+Header set Cache-Control "no-cache, must-revalidate"
+</Files>
+# Both old and new JS remain revalidatable; new documents use a
+# versioned complete module graph rather than mixing entry versions.
+<FilesMatch "\.(js|json|xml|webmanifest)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>

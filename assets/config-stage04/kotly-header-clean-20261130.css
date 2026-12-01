@@ -1,0 +1,22 @@
+/* kotly.pro header and scroll accessibility adjustments — 2026-11-30 */
+:root{--kotly-heading-font:"Unbounded","Manrope",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+header{position:sticky!important;top:0!important;z-index:85!important}
+header a[aria-label*="главную"],header a[href="/"]:has(span),header a.font-display[href="/"]{font-family:var(--kotly-heading-font)!important;font-weight:800!important;letter-spacing:-.055em!important;font-size:clamp(17px,1.5vw,23px)!important;white-space:nowrap!important;line-height:1.2!important}
+header nav[aria-label="Навигация по сайту"] a[href="/o-proekte"],header nav[aria-label="Навигация по сайту"] a[href="/strany"],header nav[aria-label="Навигация по сайту"] a[href="/strany/"],header nav[aria-label="Навигация по сайту"] a[href="/contact"],header nav[aria-label="Навигация по сайту"] a[href="/modeli"],header nav[aria-label="Навигация по сайту"] a[href="/modeli/"],header nav[aria-label="Мобильное меню"] a[href="/o-proekte"],header nav[aria-label="Мобильное меню"] a[href="/contact"],header nav[aria-label="Мобильное меню"] a[href="/modeli"],header nav[aria-label="Мобильное меню"] a[href="/modeli/"],header nav[aria-label="Мобильное меню"] a[href="/strany"],header nav[aria-label="Мобильное меню"] a[href="/strany/"]{display:none!important}
+header form[role="search"]{box-shadow:0 0 0 1px rgba(255,255,255,.03);transition:border-color .18s ease,box-shadow .18s ease}
+header form[role="search"]:focus-within{box-shadow:0 0 0 3px rgba(238,49,93,.2)}
+header form[role="search"] input[type="search"]{min-width:0!important;flex:1 1 auto!important}
+header form[role="search"] input[type="search"]::placeholder{color:rgba(255,255,255,.68)!important}
+header form[role="search"] button[type="submit"]{min-width:48px;min-height:44px;justify-content:center}
+header nav[aria-label="Навигация по сайту"]{gap:18px!important}
+/* With only three navigation links the full header fits ordinary laptop widths. */
+@media(min-width:1024px){header nav[aria-label="Навигация по сайту"]{display:flex!important;white-space:nowrap}header nav[aria-label="Мобильное меню"]{display:none!important}header button[aria-label="Открыть меню"],header button[aria-label="Закрыть меню"]{display:none!important}header>div:first-child>div:has(form[role="search"]){display:block!important;width:clamp(280px,32vw,530px)!important;max-width:530px!important;flex:1 1 280px!important}header>div[class*="pb-3"][class*="lg:hidden"]{display:none!important}}
+@media(min-width:1024px) and (max-width:1160px){header nav[aria-label="Навигация по сайту"]{gap:10px!important;font-size:12px!important}header>div:first-child{gap:10px!important;padding-inline:12px!important}header>div:first-child>div:has(form[role="search"]){min-width:235px!important}}
+@media(max-width:1023px){header nav[aria-label="Навигация по сайту"]{display:none!important}header>div[class*="pb-3"][class*="lg:hidden"]{display:block!important}header button[aria-label="Открыть меню"],header button[aria-label="Закрыть меню"]{display:inline-flex!important}header>div:first-child>div:has(form[role="search"]){display:none!important}}
+@media(max-width:767px){header form[role="search"] input[type="search"]{font-size:16px!important}header form[role="search"] [role="group"]{flex-wrap:nowrap}header form[role="search"] [role="group"] button{min-height:40px}header form[role="search"] input::placeholder{color:rgba(255,255,255,.68)!important}}
+@media(max-width:420px){header form[role="search"] input::placeholder{font-size:12px!important}}
+#kotly-top{display:flex!important;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px);transition:opacity .18s,transform .18s,visibility .18s;width:50px!important;height:50px!important;font-size:26px!important;border:2px solid #d3123b!important;color:#d3123b!important;background:#fff!important;bottom:max(92px,calc(80px + env(safe-area-inset-bottom)))!important;z-index:90!important;box-shadow:0 5px 18px #0003!important}
+#kotly-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+#kotly-top:hover{background:#d3123b!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

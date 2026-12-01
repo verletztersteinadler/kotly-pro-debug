@@ -1,0 +1,70 @@
+/* Stage 6: common navigation, predictable overlays and keyboard access. */
+:root{--kp6-header-height:10rem;--kp6-focus:#95143e}
+html{scroll-padding-top:calc(var(--kp6-header-height) + 1rem)}
+[id="kp6-main"]{scroll-margin-top:calc(var(--kp6-header-height) + 1rem)}
+[id="kp6-main"]:focus{outline:none}
+.kp6-skip{position:fixed;left:1rem;top:1rem;z-index:260;display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;background:#fff;color:#172432!important;border:2px solid #95143e;border-radius:4px;font-size:1rem;font-weight:700;transform:translateY(-180%);text-decoration:none}
+.kp6-skip:focus,.kp6-skip:focus-visible{transform:none;outline:3px solid #95143e!important;outline-offset:3px}
+header nav[aria-label="Навигация по сайту"] a[href],header nav[aria-label="Мобильное меню"] a[href]{display:flex!important;align-items:center;min-height:44px;font-size:14px;line-height:1.35}
+header nav[aria-label="Навигация по сайту"]{gap:14px!important}
+header nav[aria-label="Мобильное меню"] a[href]{padding:.65rem .8rem}
+header[data-kp6-legacy-header],footer[data-kp6-legacy-footer]{display:none!important}
+.kp6-legacy-navigation{max-width:72rem;margin:0 auto;display:none;align-items:center;gap:1rem;padding:.25rem 1rem .75rem;flex-wrap:wrap}
+.kp6-legacy-navigation a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .5rem;font-size:14px;font-weight:700;color:#172432;text-decoration:none}
+.kp6-legacy-navigation a:hover,.kp6-legacy-navigation a:focus-visible{color:#95143e;text-decoration:underline;text-underline-offset:4px}
+.kp6-legacy-menu-trigger{z-index:100!important}
+.kp6-dialog-overlay{z-index:180!important}
+[role="dialog"][data-state="open"]{z-index:200!important}
+.kp6-menu-dialog>div:first-child{position:sticky;top:0;background:var(--color-surface,#fff);z-index:1}
+.kp6-contact-dialog{max-height:calc(100dvh - 2rem)!important}
+.kp6-footer{margin-top:3rem;padding:2rem max(1rem,calc((100% - 72rem)/2));border-top:1px solid #dfe3e8;background:#f3f5f7;color:#233345;font-size:14px;line-height:1.65}
+.kp6-footer p{margin:0 0 .75rem}
+.kp6-footer nav{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;margin:.5rem 0 1rem}
+.kp6-footer nav a,.kp6-footer .kp6-legal a{display:inline-flex;align-items:center;min-height:44px}
+.kp6-footer a{color:#7d1638;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.kp6-legal{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.kp6-footer>strong{display:block;color:#172432;font-size:1.15rem;margin-bottom:.6rem}
+body:has(.kp6-contact-trigger){padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+body:has([role="dialog"][data-state="open"]) .kp6-contact-trigger{visibility:hidden!important;pointer-events:none!important}
+.kp6-contact-trigger:focus-visible,.kp6-footer a:focus-visible,.kp4-table-wrap:focus-visible{outline:3px solid var(--kp6-focus)!important;outline-offset:3px!important}
+header form[role="search"] input[type="search"]::placeholder{color:rgba(255,255,255,.72)!important}
+@media(min-width:1280px){
+ header nav[aria-label="Навигация по сайту"]{display:flex!important}
+ header nav[aria-label="Мобильное меню"],header button[aria-controls="kp6-main-menu"],.kp6-legacy-menu{display:none!important}
+ header>div:first-child>div:has(form[role="search"]){display:block!important;width:clamp(400px,30vw,440px)!important;min-width:400px!important;max-width:440px!important;flex:1 1 400px!important}
+ header>div[class*="pb-3"][class*="lg:hidden"]{display:none!important}
+ .kp6-legacy-navigation{display:flex}
+}
+@media(max-width:1279px){
+ header nav[aria-label="Навигация по сайту"]{display:none!important}
+ header nav[aria-label="Мобильное меню"]{display:block!important}
+ header button[aria-controls="kp6-main-menu"]{display:inline-flex!important}
+ .kp6-legacy-menu{display:block!important}
+ header>div:first-child>div:has(form[role="search"]){display:none!important}
+ header>div[class*="pb-3"][class*="lg:hidden"]{display:block!important;padding-right:1rem!important}
+ header:has(nav[aria-label="Мобильное меню"]){max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+ header:has(nav[aria-label="Мобильное меню"])>div:first-child{position:sticky;top:0;background:#0c1520;z-index:2}
+}
+@media(max-width:767px){
+ header form[role="search"]>[role="group"]{height:auto!important;min-height:44px}
+ header form[role="search"]>[role="group"] button{min-height:44px!important;font-size:14px!important}
+ header form[role="search"] input[type="search"]{font-size:16px!important}
+ header form[role="search"] input[type="search"]::placeholder{font-size:14px!important;color:rgba(255,255,255,.72)!important}
+ body:has(input:focus,textarea:focus,select:focus) .kp6-contact-trigger{visibility:hidden!important;pointer-events:none!important}
+ .kp6-footer{padding:1.5rem 1rem}
+ .kp6-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .8rem}
+ .kp6-contact-dialog{top:1rem!important;bottom:auto!important;transform:none!important}
+}
+@media(max-width:420px){.kp6-footer nav{grid-template-columns:minmax(0,1fr)}}
+/* A zoomed/short mobile viewport must leave the document freely scrollable. */
+@media(max-width:1279px) and (max-height:400px){
+ header:not([data-kp6-legacy-header]){position:relative!important;top:auto!important}
+ .kp6-contact-trigger{position:static!important;inset:auto!important;margin:1rem auto 0!important;transform:none!important;max-width:100%;width:100%!important}
+ body:has(.kp6-contact-trigger){padding-bottom:0!important}
+ html{scroll-padding-top:1rem}
+ [id="kp6-main"]{scroll-margin-top:1rem}
+}
+@media(prefers-reduced-motion:reduce){.kp6-skip{transition:none}html{scroll-behavior:auto!important}}
+
+/* The legacy shortcut strip duplicated the unified mobile menu and covered content. */
+#kotly-mobile-navigation{display:none!important}

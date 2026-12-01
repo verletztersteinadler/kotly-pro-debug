@@ -1,0 +1,101 @@
+/* KOTLY.PRO: responsive and interaction repair, 2026-11-26 */
+:root{--ui-cherry:#95143e;--ui-cherry-hover:#751031;--ui-outline:#d0d6df}
+html{scroll-padding-top:158px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{min-width:0;overflow-x:clip}
+body,main,header,footer,section,article,aside,nav,form,fieldset{min-width:0}
+img,svg,video,canvas{max-width:100%}img,video{height:auto}svg{flex-shrink:0}
+pre,code{overflow-wrap:anywhere;white-space:pre-wrap}
+a,button,input,textarea,select{touch-action:manipulation}
+button,[type="button"],[type="submit"],a.oc-btn,a.btn,.sticky{min-height:44px}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.58}
+input,select,textarea{max-width:100%;min-width:0}
+:where(h1,h2,h3,h4,p,li,dt,dd,th,td,label,a,button,strong,small){overflow-wrap:break-word}
+:where(h1,h2,h3){hyphens:auto;text-wrap:balance}
+:where(button,a.oc-btn,a.btn,.oc-card a){hyphens:none;line-height:1.35}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #e6a5bd;outline-offset:3px}
+:where(.oc-card,.card,.detail,.oc-panel,.tools,.param,.oc-result){min-width:0}
+:where(.oc-grid,.cards,.oc-fields,.tools)>*{min-width:0}
+/* The homepage mobile header previously contained only search; provide actual navigation. */
+#kotly-mobile-navigation{display:none;position:relative;z-index:25;background:#101e2c;color:#fff;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff24}
+#kotly-mobile-navigation .ui-nav-inner{display:flex;gap:6px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#607080 transparent;padding:8px 12px;-webkit-overflow-scrolling:touch}
+#kotly-mobile-navigation a{white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border:1px solid #ffffff20;border-radius:10px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0;line-height:1.2}
+#kotly-mobile-navigation a[aria-current="page"]{background:var(--ui-cherry);border-color:var(--ui-cherry)}
+#kotly-mobile-navigation a:active{background:var(--ui-cherry-hover)}
+/* Dynamic category block: stable grid, readable names, and full-touch targets. */
+.oc-wrap{width:100%;max-width:1180px}
+.oc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.oc-card{min-width:0;height:100%;padding:16px;gap:12px}
+.oc-card strong{display:block;line-height:1.48;overflow-wrap:break-word;hyphens:auto}
+.oc-card a{display:inline-flex;min-height:44px;align-items:center;max-width:100%;overflow-wrap:break-word}
+.oc-card .oc-meta{line-height:1.5}
+.oc-actions{gap:10px;align-items:stretch}
+.oc-btn{min-height:46px;padding:12px 16px;text-align:center;white-space:normal;overflow-wrap:break-word}
+.oc-fields input,.oc-fields select,.oc-fields textarea{min-height:46px;font-size:16px;line-height:1.35}
+.oc-fields label{min-width:0;overflow-wrap:break-word}
+.oc-panel,.oc-result{overflow-wrap:break-word}
+/* Model directory and detail pages */
+.tools{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.75fr)}
+.tools>*{min-width:0}
+.tools input,.tools select{font-size:16px;min-width:0}
+.card h2{overflow-wrap:break-word;hyphens:auto}
+.card .go{display:inline-flex;align-items:center;min-height:44px}
+.param{table-layout:fixed}
+.param td,.param th{overflow-wrap:anywhere;word-break:normal;line-height:1.5}
+.breadcrumbs{overflow-wrap:anywhere}
+.sticky{max-width:calc(100vw - 24px);text-align:center}
+/* Responsive tables and controls */
+:where(.oc-wrap,.detail,.wrap) table{max-width:100%}
+:where(.oc-wrap,.detail,.wrap) td,:where(.oc-wrap,.detail,.wrap) th{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ #kotly-mobile-navigation{display:block}
+ .oc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .oc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:165px}
+ .oc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .oc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .oc-wrap{margin:16px auto;padding-inline:14px}
+ .oc-panel{padding:16px}
+ .oc-card{min-height:138px;padding:13px}
+ .oc-card strong{font-size:14px}
+ .oc-heading{font-size:clamp(22px,6vw,30px);line-height:1.2}
+ .oc-lead{font-size:14px;line-height:1.6}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail{padding:18px}
+ .param th,.param td{padding:12px 7px}
+ .top .wrap{gap:12px}
+ .lead{align-items:stretch}
+ .lead .btn{flex:1 1 170px}
+ .results{flex-wrap:wrap}
+}
+@media(max-width:480px){
+ html{scroll-padding-top:174px}
+ .oc-grid,.oc-fields,.tools,.cards{grid-template-columns:minmax(0,1fr)}
+ .oc-wrap{padding-inline:12px}
+ .oc-panel{padding:14px;border-radius:14px}
+ .oc-card{min-height:0;padding:15px;display:flex;flex-direction:column;gap:8px}
+ .oc-card strong{font-size:15px;line-height:1.4}
+ .oc-card .oc-meta{margin:7px 0 0}
+ .oc-actions{display:flex;flex-direction:column}
+ .oc-actions>*{width:100%;min-width:0}
+ .oc-btn{width:100%;max-width:100%;min-height:48px}
+ .oc-fields input,.oc-fields select,.oc-fields textarea{font-size:16px}
+ .oc-heading{font-size:22px}
+ .wrap{width:calc(100% - 24px)}
+ .hero{padding:28px 0 16px}
+ .hero h1,h1{overflow-wrap:break-word;hyphens:auto}
+ .tools{padding:14px;border-radius:14px}
+ .card{padding:17px;min-height:0}
+ .card h2{font-size:18px}
+ .detail{padding:15px;margin:16px 0}
+ .detail h1{font-size:clamp(24px,7vw,32px)}
+ .param th{width:42%;font-size:13px}
+ .param td{font-size:13px}
+ .sticky{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:none;min-height:48px;display:flex;align-items:center;justify-content:center;padding:11px 14px}
+ body:has(.sticky){padding-bottom:70px}
+ footer{overflow-wrap:break-word}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

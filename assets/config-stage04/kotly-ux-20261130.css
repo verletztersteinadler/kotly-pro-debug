@@ -1,0 +1,64 @@
+/* kotly.pro: unified accessible UX layer, 2026-11-30. */
+:root{--kotly-accent:#d3123b;--kotly-focus:#f06b8b}
+html{scroll-padding-top:108px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:clip}
+header{position:sticky!important;top:0!important;z-index:60!important;isolation:isolate}
+main,section,article,aside,nav,header,footer{min-width:0}
+:where(h1,h2,h3,h4,p,a,button,label,td,th,dd,dt,span){overflow-wrap:break-word}
+:where(h1,h2,h3,h4){text-wrap:balance;hyphens:auto}
+:where(p,li){text-wrap:pretty}
+:where(input,textarea,select){max-width:100%;font-size:16px}
+:where(button,[role="button"],input,select,textarea){touch-action:manipulation}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--kotly-focus)!important;outline-offset:3px!important}
+:where(button,[role="button"],a){-webkit-tap-highlight-color:transparent}
+:where(button,select){cursor:pointer}
+:where(button[disabled],a[aria-disabled="true"]){cursor:not-allowed;opacity:.6}
+:where(img,svg,video){max-width:100%}
+img{height:auto}
+:where(table){max-width:100%}
+:where(td,th){overflow-wrap:anywhere}
+:where(pre,code){overflow-wrap:anywhere}
+:where([class*="grid"] > *){min-width:0}
+:where([class*="rounded"]){min-width:0}
+/* Navigation breakpoint: seven links and a search cannot share a 1024px header. */
+@media(min-width:1024px) and (max-width:1479px){
+  header nav[aria-label="Навигация по сайту"]{display:none!important}
+  header nav[aria-label="Мобильное меню"]{display:block!important}
+  header button[aria-label="Открыть меню"],header button[aria-label="Закрыть меню"]{display:inline-flex!important}
+  header>div:nth-child(1)>div:has(form[role="search"]){display:none!important}
+  header>div[class*="pb-3"][class*="lg:hidden"]{display:block!important;padding-bottom:12px;padding-right:16px!important}
+}
+@media(min-width:1480px){
+  header nav[aria-label="Навигация по сайту"]{gap:12px!important;white-space:nowrap}
+  header>div:nth-child(1)>div:has(form[role="search"]){width:clamp(260px,24vw,360px)!important}
+}
+@media(max-width:767px){
+  header>div:first-child{min-height:60px;height:60px!important;padding-inline:16px!important}
+  header>div[class*="pb-3"][class*="lg:hidden"]{padding:0 16px 12px!important}
+  header form[role="search"]{height:auto!important;min-height:44px;flex-wrap:wrap;overflow:visible!important;border-radius:14px}
+  header form[role="search"]>input{flex:1 1 45%!important;min-width:0;padding-inline:8px!important;height:44px!important;font-size:16px!important}
+  header form[role="search"]>svg{margin-left:10px!important}
+  header form[role="search"]>[role="group"]{width:100%;order:4;display:flex!important;height:36px!important;border-top:1px solid rgba(255,255,255,.12)}
+  header form[role="search"]>[role="group"] button{flex:1;min-width:0;font-size:12px!important}
+  header form[role="search"]>button[type="submit"]{height:44px!important;min-width:44px}
+  main{padding-bottom:env(safe-area-inset-bottom)}
+  :where(h1){font-size:clamp(1.55rem,6vw,2.4rem)!important;line-height:1.2!important;letter-spacing:-.035em}
+  :where(h2){line-height:1.25}
+  :where(input,textarea,select){font-size:16px!important}
+  :where(button,a){scroll-margin-top:110px}
+  :where([class*="grid-cols-4"],[class*="grid-cols-5"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :where([class*="overflow-x-auto"]){overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  :where(.fixed.bottom-4,.fixed.bottom-5,.fixed.bottom-6){bottom:max(12px,env(safe-area-inset-bottom))!important}
+}
+@media(max-width:420px){
+  :where([class*="grid-cols-4"],[class*="grid-cols-5"]){grid-template-columns:1fr}
+  header form[role="search"]>input::placeholder{color:transparent}
+  header form[role="search"]>input:focus::placeholder{color:rgba(255,255,255,.5)}
+  :where(.px-8){padding-left:16px!important;padding-right:16px!important}
+  :where(.gap-8){gap:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Optional return-to-top affordance; appears only after significant scroll */
+#kotly-top{position:fixed;right:16px;bottom:max(82px,calc(72px + env(safe-area-inset-bottom)));z-index:55;width:44px;height:44px;display:none;align-items:center;justify-content:center;border:1px solid #e6e1df;background:#fff;color:#15202b;border-radius:50%;box-shadow:0 3px 14px #0002;font-size:24px;line-height:1}
+#kotly-top.is-visible{display:flex}
+#kotly-top:hover{border-color:var(--kotly-accent);color:var(--kotly-accent)}
