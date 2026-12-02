@@ -68,3 +68,6 @@ header form[role="search"] input[type="search"]::placeholder{color:rgba(255,255,
 
 /* The legacy shortcut strip duplicated the unified mobile menu and covered content. */
 #kotly-mobile-navigation{display:none!important}
+
+body{display:flex;flex-direction:column;min-height:100dvh}
+#kp6-main{flex:1 0 auto}
