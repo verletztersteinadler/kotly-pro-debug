@@ -9,6 +9,8 @@ header nav[aria-label="Навигация по сайту"] a[href],header nav[a
 header nav[aria-label="Навигация по сайту"]{gap:14px!important}
 header nav[aria-label="Мобильное меню"] a[href]{padding:.65rem .8rem}
 header[data-kp6-legacy-header],footer[data-kp6-legacy-footer]{display:none!important}
+/* Hydration can leave the static footer before the newly rendered page. */
+.kp6-footer:has(~ .kp6-footer){display:none}
 .kp6-legacy-navigation{max-width:72rem;margin:0 auto;display:none;align-items:center;gap:1rem;padding:.25rem 1rem .75rem;flex-wrap:wrap}
 .kp6-legacy-navigation a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .5rem;font-size:14px;font-weight:700;color:#172432;text-decoration:none}
 .kp6-legacy-navigation a:hover,.kp6-legacy-navigation a:focus-visible{color:#95143e;text-decoration:underline;text-underline-offset:4px}
