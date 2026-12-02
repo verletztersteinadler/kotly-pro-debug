@@ -2,33 +2,15 @@
    whenever it responds; no duplicate actions are performed on successful navigation. */
 (()=>{'use strict';
 const txt=n=>(n?.textContent||'').trim().replace(/\s+/g,' ');
-const norm=s=>(s||'').toLocaleLowerCase('ru').replace(/ё/g,'е');
-const catTerms={
- 'Все типы':null,'Котлы':['котлы','котел'], 'Водогрейные котлы':['водогрейные'],
- 'Паровые котлы':['паровые','парогенератор'], 'Термомасляные котлы':['термомасляные','термомаслянные'],
- 'Воздухонагреватели':['воздухонагреватели','теплогенератор'],
- 'Котельные блоки':['котельные блоки','котельная'],
- 'Горелочное оборудование':['горелки','горелочное'],
- 'Автоматика и управление':['автоматика','управление']};
-function home(){const bar=document.getElementById('manufacturers');let list=bar?.nextElementSibling;if(list?.id==='kotly-filter-status')list=list.nextElementSibling;return {bar,list:list?.tagName==='UL'?list:null};}
-function fallbackFilter(button){const {bar,list}=home();if(!bar||!list)return false;
- const group=button.closest('[role="group"]');const label=group?.getAttribute('aria-label');
- const terms=catTerms[txt(button)];if(label==='Тип оборудования'&&!Object.prototype.hasOwnProperty.call(catTerms,txt(button)))return false;
- group?.querySelectorAll('button').forEach(b=>{const on=b===button;b.setAttribute('aria-pressed',String(on));b.classList.toggle('bg-accent',on);b.classList.toggle('text-on-accent',on);b.classList.toggle('bg-chip',!on);b.classList.toggle('text-ink',!on)});
- if(label!=='Тип оборудования')return true;
- let shown=0;[...list.children].forEach(item=>{const meta=norm(item.querySelector('p')?.textContent||'');const yes=!terms||terms.some(term=>meta.includes(term));item.hidden=!yes;if(yes)shown++});
- let status=document.getElementById('kotly-filter-status');if(!status){status=document.createElement('p');status.id='kotly-filter-status';status.setAttribute('role','status');status.style.cssText='max-width:72rem;margin:12px auto;padding:0 16px;font-size:14px;color:#536171';list.before(status)}
- status.textContent=shown?`Показано ${shown} карточек в текущей загрузке. Для полного каталога воспользуйтесь поиском.`:'В загруженной части каталога нет совпадений. Откройте полный каталог или воспользуйтесь поиском.';
- const more=list.nextElementSibling?.querySelector('button');if(more)more.hidden=!!terms;
- return true;
-}
 // A captured click does not cancel React; fallback only runs if the UI stayed inert.
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('button');if(!b)return;
  const group=b.closest('[role="group"]');
  if(group?.getAttribute('aria-label')==='Тип оборудования'&&document.getElementById('manufacturers')?.contains(group)){
-  const start=group.querySelector('button[aria-pressed="true"]');const name=txt(b);
-  setTimeout(()=>{if(!b.isConnected)return;const now=group.querySelector('button[aria-pressed="true"]');if(now!==b)fallbackFilter(b)},180);
+  const cat=b.getAttribute('data-category')||'';
+  setTimeout(()=>{if(!b.isConnected)return;const now=group.querySelector('button[aria-pressed="true"]');
+if(now===b){document.querySelectorAll('#manufacturers li[hidden]').forEach(li=>{li.hidden=false});const more=document.getElementById('manufacturers')?.nextElementSibling?.querySelector('button');if(more)more.hidden=false;document.getElementById('kotly-filter-status')?.remove();return;}
+const url=new URL(location.href);if(cat&&cat!=='all')url.searchParams.set('line',cat);else url.searchParams.delete('line');if(url.href!==location.href)location.assign(url.href)},180);
  }
  if(group?.getAttribute('aria-label')==='Режим поиска'){
   const prev=group.querySelector('button[aria-pressed="true"]');
